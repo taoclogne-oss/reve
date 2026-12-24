@@ -1,0 +1,12 @@
+# Tout est ignoré, sauf ce qui est listé dessous.
+# Les vrais projets, les liens privés et les sauvegardes ne partent jamais sur GitHub.
+/*
+!/.gitignore
+!/README.md
+!/serve.mjs
+!/sources-v5/
+!/essais/
+/sources-v5/liens.json
+/essais/copie/
+/essais/canada.json
+/essais/test*.html

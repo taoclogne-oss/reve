@@ -1,0 +1,13 @@
+// jeu d'essai très rempli : node charge.mjs l'ajoute à jeu.json sous « charge »
+import fs from 'fs';const J=JSON.parse(fs.readFileSync('jeu.json','utf8')),c=x=>JSON.parse(JSON.stringify(x)),d=(b,n)=>new Date(Date.parse(b)+n*864e5).toISOString().slice(0,10);
+const L='Demander au consulat le formulaire complémentaire de renouvellement anticipé et vérifier toutes les pièces',D='Regarde la date de fin de ton passeport, puis appelle la mairie dès que possible. Le rendez-vous peut prendre plusieurs semaines, surtout au printemps et avant les vacances.';
+const et=n=>Array.from({length:n},(_,i)=>({titre:i%3?`Étape numéro ${i+1} à faire`:L.slice(0,88)+i,detail:D,jours_avant:260-i*20,fait:i<2}));
+const v=c(J.trois.find(x=>x[0]==='vie')[1]);v.epargne=148250.75;v.rentrees=[];
+const jp=c(J.route[1][1]);jp.id='rcharge1';jp.titre='Japon Corée et Thaïlande';jp.etapes=et(3);const N=['Ramen','Carte de transport rechargée à la gare de Shinjuku avec Léo et Marianne','Musée','Supermarché'],C=['Repas','Transports','Sorties','Logement'];
+jp.frais=Array.from({length:60},(_,i)=>({id:'f'+i,d:d('2026-12-19',Math.floor(i/15)),m:i%17?+(3+i*1.37).toFixed(2):1240.5,l:C[i%4],n:N[i%4]}));
+jp.infos=Array.from({length:18},(_,i)=>({id:'i'+i,type:['Logement','Transport','Visite'][i%3],titre:i%4?'Auberge numéro '+i:'Hôtel Granvia Kyoto, chambre double avec vue sur la gare et petit-déjeuner',date:d('2026-12-19',i%13),heure:'1'+i%10+':30',num:'KYOTO-GRANVIA-4821-993-ABCDEF'+i,lieu:'Kyoto, arrondissement de Shimogyo',note:i%5?'':D}));
+jp.pendant=et(6).map(({titre,detail})=>({titre,detail,fait:false}));jp.apres=et(5).map(({titre,detail})=>({titre,detail,fait:false}));
+const R=J.trois.filter(x=>x[0][0]==='r').map(x=>c(x[1]));R.forEach((r,i)=>{r.id='rcharge'+(i+2);r.rang=i+1;r.titre=['Anticonstitutionnellement'.slice(0,24),'Audi','Vivre à Montréal un an'][i];r.etapes=et(9);r.lignes[0].montant*=i===1?8:1;r.lignes[0].haut=r.lignes[0].montant*1.2;r.pourquoi=D+' '+D;r.securite=D;r.etudes=D});
+const p=c(R[1]);p.id='rcharge5';p.rang=5;p.titre='Permis';p.genre='permis';p.date='2028-05-10';p.lignes=[{nom:'Leçons',montant:1400,bas:1200,haut:1800,mois_avant:0,fait:false}];p.mensuel=0;R.push(p);
+const K=['plustard','projet','argent','plustard'];const notes=Array.from({length:40},(_,i)=>({id:'n'+i,t:i%4?'Idée numéro '+i+' à regarder':D,titre:i%4?'Idée numéro '+i:L.slice(0,60),le:d('2026-12-01',i%22),cat:K[i%4],...(i%4===1?{projet:R[i%4].id}:{}),...(i%4===2?{sens:i%8===2?'recuperer':'devoir',montant:12.5*i,qui:'Marie-Antoinette de la Rochefoucauld'}:{})}));
+J.charge=[['vie',v],[jp.id,jp],...R.map(r=>[r.id,r]),['notes',{l:notes}]];fs.writeFileSync('jeu.json',JSON.stringify(J));console.log('ok',R.map(r=>r.titre));

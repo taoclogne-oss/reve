@@ -20,9 +20,13 @@ Il faut Node.js, rien d'autre à installer.
 
 Puis ouvrir http://localhost:4195/test-chemin.html : c'est le site avec un faux assistant.
 
+http://localhost:4195/test-seul.html : le site sans claude.ai. Rien à installer, pas de compte : on crée ses rêves à la main et tout reste dans le navigateur. La page à mettre en ligne est `sorties/seul/index.html`.
+
+Contrôle automatique : ouvrir http://localhost:4195/banc.html puis lancer `await actes({vs:['seul'],f:'seul'})` dans la console.
+
 ## Ce qui dépend encore de claude.ai
 
-L'assistant, la sauvegarde des projets, Gmail et Google Agenda passent par claude.ai. Ouverte ailleurs, la page s'affiche mais ces parties ne marchent pas.
+L'assistant, la sauvegarde des projets, Gmail et Google Agenda passent par claude.ai. Le site sans claude.ai (`seul`) s'en passe : ces boutons y sont cachés.
 
 ## Ce qui n'est pas ici
 

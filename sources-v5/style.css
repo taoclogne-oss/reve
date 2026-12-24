@@ -349,3 +349,6 @@ output{flex:none}.mz.vd span{overflow-wrap:anywhere}
 @media(min-width:900px){#scene.mur{flex-wrap:wrap}#scene.mur button{min-width:min-content}#scene.mur b{overflow-wrap:break-word}}
 /* les réglages qu'on glisse, sur la page d'un rêve */
 .vrr .sl{border:0;padding:10px 0 0}.vrr .sl label{margin-top:0;font-size:17px;align-items:baseline}.vrr .sl output{font:var(--gw) 21px/1.1 var(--ft)}.vrs{margin-top:16px;padding:18px;border-radius:16px;background:var(--lp)}.vrs p{margin:0 0 8px}.vrs .vrt{font:var(--gw) 26px/1.12 var(--ft)}.vrs .neg{color:var(--alerte)}.vrs .wrap{margin:14px 0 12px}.vrs .m:last-child{margin:0}
+/* créer un rêve à la main */
+.mls{display:grid}.ml{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);margin:0}.ml:first-child{border:0}.ml label{font-size:17px;overflow-wrap:anywhere}.ml input[type=number]{text-align:right}.ml.tot{font-size:19px}.ml.tot b:last-child{text-align:right;white-space:nowrap}
+.qd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.qd select{width:auto;max-width:100%;min-height:44px;padding-block:6px}

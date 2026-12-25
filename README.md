@@ -8,6 +8,7 @@ La version suivie est « La descente, version 2 » (nom de code `chemin`).
 
 - `sources-v5/` : le site. `app.js` (tout le fonctionnement), `style.css`, `tete.html`, `corps.html`, `build.mjs` (assemble le tout en une seule page).
 - `essais/` : les contrôles automatiques (affichage, parcours, calculs), avec des projets inventés.
+- `sources-v5/meteo.json` : météo moyenne de 80 lieux, 2015 à 2024, données NASA POWER (fabriqué par `essais/meteo/meteo.mjs`).
 - `serve.mjs` : ouvre le site sur l'ordinateur.
 
 ## L'ouvrir sur l'ordinateur
